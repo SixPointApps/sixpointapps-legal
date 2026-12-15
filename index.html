@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Business Continuity Manager (SixPointApps)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 24px 60px; line-height: 1.65; color: #172b4d; }
+    h1 { color: #091e42; border-bottom: 2px solid #dfe1e6; padding-bottom: 10px; }
+    h2 { color: #091e42; margin-top: 28px; }
+    .meta { color: #5e6c84; font-size: 0.95em; margin-bottom: 24px; background: #f4f5f7; padding: 12px 16px; border-radius: 6px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid #dfe1e6; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f4f5f7; color: #091e42; }
+    code { background: #f4f5f7; padding: 2px 5px; border-radius: 3px; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Business Continuity Manager</h1>
+  <div class="meta">
+    <strong>Vendor:</strong> SixPointApps &nbsp;|&nbsp;
+    <strong>Product:</strong> Business Continuity Manager for Jira Cloud<br />
+    <strong>Effective Date:</strong> December 14, 2026 &nbsp;|&nbsp;
+    <strong>Last Updated:</strong> December 14, 2026
+  </div>
+
+  <h2>1. Introduction &amp; Roles (Controller vs. Processor)</h2>
+  <p>This Privacy Policy describes how <strong>SixPointApps</strong> ("we", "us", or "our") handles information processed by <strong>Business Continuity Manager</strong> (the "App") when installed on an Atlassian Jira Cloud site by an organization ("Customer", "you", or "your").</p>
+  <ul>
+    <li><strong>Customer as Data Controller:</strong> With respect to Customer Data entered into or retrieved by the App within your Jira Cloud instance, the Customer is the <strong>Data Controller</strong> and determines the purposes and means of processing.</li>
+    <li><strong>SixPointApps as Data Processor:</strong> The App operates on Atlassian's Forge platform and processes Customer Data strictly on the Customer's behalf and in accordance with the Customer's configuration and instructions. SixPointApps does <strong>not</strong> operate independent external application servers or databases to store Customer Data.</li>
+  </ul>
+
+  <h2>2. Information We Process</h2>
+  <p>Depending on how your Jira Administrators configure and use the App, the App processes the following categories of data:</p>
+  <ul>
+    <li><strong>Jira User Identifiers:</strong> Atlassian <code>accountId</code> values and display names for users designated as Department Survey Leads or App Administrators.</li>
+    <li><strong>Email Addresses (On-Demand Only):</strong> User email addresses are retrieved on demand from the Jira Cloud REST API (<code>GET /rest/api/3/user</code>) solely when an authorized Admin explicitly initiates survey notifications (<em>Start Survey</em>), survey reminders (<em>Send Reminder</em>), outage alerts (<em>Send Email</em>), or an <em>Offline Email CSV</em> export. Email addresses are <strong>not</strong> stored in bulk user tables inside the App.</li>
+    <li><strong>JSM Assets (CMDB) Metadata:</strong> Object type names, CMDB object keys, and application labels retrieved from your configured Jira Service Management (JSM) Assets schema (<code>api.asApp()</code>).</li>
+    <li><strong>Survey &amp; Configuration Data:</strong> Department names, application criticality classifications (<code>Critical</code>, <code>Not Critical</code>, <code>Not Used</code>), continuity/fallback plan descriptions, annual survey cycle timestamps and activity logs, JSM Assets AQL filters, and optional Customer-supplied email provider configuration (such as Microsoft Entra ID Tenant ID, Client ID, Client Secret, and Sender Email).</li>
+  </ul>
+  <p>The App does <strong>not</strong> intentionally collect sensitive personal data (special categories under GDPR Art. 9), payment card details, or government-issued identifiers.</p>
+
+  <h2>3. Purpose &amp; Legal Basis of Processing</h2>
+  <p>We process data solely to provide, maintain, and execute the App's core functionality as instructed by the Customer:</p>
+  <ul>
+    <li>Administering annual Business Continuity / Business Impact Analysis (BIA) surveys across departments;</li>
+    <li>Tracking department submission status and maintaining audit logs of survey cycles;</li>
+    <li>Generating outage impact views and sending admin-triggered email notifications or CSV exports;</li>
+    <li>Enforcing role-based access controls within the App.</li>
+  </ul>
+  <p>Under the GDPR and UK GDPR, processing is performed to fulfill our contractual obligations to the Customer and pursuant to the Customer's legitimate interests in operational resilience, disaster recovery, and IT continuity management (GDPR Art. 6(1)(b) and 6(1)(f)).</p>
+  <p><strong>No Secondary Use or Monetization:</strong> SixPointApps does <strong>not</strong> sell Personal Data, does <strong>not</strong> use Customer Data for targeted advertising or marketing, and does <strong>not</strong> use Customer Data to train artificial intelligence or machine learning models.</p>
+
+  <h2>4. Data Storage, Residency &amp; Retention</h2>
+  <ul>
+    <li><strong>Hosting &amp; Residency:</strong> All persisted App data is stored inside <strong>Atlassian Forge Key-Value Store</strong> (<code>@forge/kvs</code>), hosted within Atlassian's cloud infrastructure and governed by the Atlassian Cloud data residency settings of the Customer's Jira site.</li>
+    <li><strong>Data Isolation:</strong> Storage is logically isolated per Jira Cloud site and environment (<code>development</code> vs. <code>production</code>).</li>
+    <li><strong>Retention &amp; Deletion:</strong> Data is retained for as long as the App remains installed on the Customer's Jira Cloud site. Administrators can delete departments or overwrite survey configurations directly within the App at any time. Upon uninstallation of the App, access to the App's Forge storage is terminated and data is deleted in accordance with Atlassian Forge's data lifecycle and retention policies.</li>
+  </ul>
+
+  <h2>5. Security Measures</h2>
+  <ul>
+    <li><strong>Encryption in Transit:</strong> All communications between the Jira Cloud UI, Forge resolvers, Atlassian REST APIs, and any configured external email provider occur exclusively over <strong>HTTPS (TLS 1.2+)</strong>.</li>
+    <li><strong>Encryption at Rest:</strong> All data stored in Atlassian Forge Key-Value Store is encrypted at rest by Atlassian.</li>
+    <li><strong>Credential Protection:</strong> Sensitive credentials—such as a Customer-provided Microsoft Graph Client Secret—are stored using Forge's encrypted secret storage (<code>kvs.setSecret</code>) and are <strong>never</strong> returned to the frontend UI or written to logs.</li>
+    <li><strong>Principle of Least Privilege:</strong> The App declares only the minimum Atlassian scopes required to operate (<code>read:servicedesk-request</code>, <code>read:cmdb-object:jira</code>, <code>read:cmdb-schema:jira</code>, <code>read:cmdb-type:jira</code>, <code>read:jira-user</code>, <code>read:jira-work</code>, <code>storage:app</code>).</li>
+  </ul>
+
+  <h2>6. Subprocessors &amp; Third-Party Transfers</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Subprocessor</th>
+        <th>Role &amp; Purpose</th>
+        <th>When Invoked</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Atlassian Pty Ltd</strong></td>
+        <td>Hosts the Forge compute runtime, authentication, and encrypted Key-Value Store.</td>
+        <td>Always (core platform)</td>
+      </tr>
+      <tr>
+        <td><strong>Resend</strong> (<code>api.resend.com</code>)</td>
+        <td>Transmits survey start, reminder, and outage alert emails when Resend is selected as the email provider.</td>
+        <td>Only when an Admin clicks <em>Start Survey</em>, <em>Send Reminder</em>, or <em>Send Email</em></td>
+      </tr>
+      <tr>
+        <td><strong>Microsoft Corporation</strong> (<code>login.microsoftonline.com</code>, <code>graph.microsoft.com</code>)</td>
+        <td>Transmits emails through the Customer's own Microsoft 365 / Entra ID tenant when Microsoft Graph is configured by the Admin.</td>
+        <td>Only when configured by the Customer and triggered by an Admin</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Where data is transferred internationally (including via Atlassian or an enabled email provider), transfers are governed by Atlassian's Data Processing Addendum (DPA), Standard Contractual Clauses (SCCs), or equivalent lawful transfer mechanisms.</p>
+
+  <h2>7. Data Subject Rights (GDPR, UK GDPR, CCPA/CPRA)</h2>
+  <ul>
+    <li><strong>How to Exercise Rights:</strong> Because SixPointApps acts as a Data Processor within your organization's Jira Cloud site, end users should submit privacy requests directly to their organization's <strong>Jira Administrator</strong> (the Data Controller). SixPointApps will cooperate with Customers to fulfill verified requests within applicable statutory timeframes.</li>
+    <li><strong>CCPA / CPRA Notice (California Residents):</strong> SixPointApps does not "sell" or "share" Personal Information as those terms are defined under the California Consumer Privacy Act (CCPA) as amended by the CPRA, nor do we use or disclose Sensitive Personal Information for purposes outside providing the App.</li>
+  </ul>
+
+  <h2>8. Security Incident Notification</h2>
+  <p>In the event SixPointApps becomes aware of a confirmed unauthorized disclosure or security breach affecting Customer Data within the App, we will notify affected Customers without undue delay (and in accordance with applicable law) and provide reasonable cooperation for remediation.</p>
+
+  <h2>9. Children's Privacy</h2>
+  <p>Business Continuity Manager is an enterprise business-to-business software application and is not intended for use by individuals under the age of 16 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect Personal Data from children.</p>
+
+  <h2>10. Changes to This Privacy Policy</h2>
+  <p>We may update this Privacy Policy from time to time to reflect changes in the App, legal requirements, or subprocessors. Updates will be posted to <a href="https://github.com/SixPointApps/sixpointapps-legal">github.com/SixPointApps/sixpointapps-legal</a> and this page with an updated <strong>Last Updated</strong> date.</p>
+
+  <h2>11. Contact Information</h2>
+  <p>For privacy inquiries, data protection questions, or legal notices, please contact:</p>
+  <ul>
+    <li><strong>Vendor:</strong> SixPointApps</li>
+    <li><strong>Email:</strong> <a href="mailto:atlassian.credit323@passinbox.com">atlassian.credit323@passinbox.com</a></li>
+  </ul>
+</body>
+</html>
